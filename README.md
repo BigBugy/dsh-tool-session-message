@@ -26,23 +26,28 @@ Cross-session messaging for [DeepSeek Harness](https://github.com/deepseek-ai/de
 
 ## Install
 
-### From the plugin market (recommended)
+### In the DSH desktop app (recommended)
 
-Once listed in the [awesome-dsh-plugin](https://awesome-dsh-plugin.com) registry:
+**Settings → Plugins → Add plugin**, then paste:
 
-```sh
-dsh plugin --profile <profile> add dsh-tool-session-message
+```
+github:BigBugy/dsh-tool-session-message
 ```
 
-### From a Git checkout
+The plugin manager accepts npm package names, GitHub repositories and local directories.
+This package is **not published to npm** — use the `github:` spec (or the local path below).
+
+### With the DSH CLI (CLI deployments only)
 
 ```sh
-dsh plugin --profile <profile> add github:<owner>/dsh-tool-session-message
+dsh plugin --profile <profile> add github:BigBugy/dsh-tool-session-message
 ```
+
+> The desktop app does not ship a `dsh` command; desktop users install through Settings → Plugins.
 
 ### Manual (local development)
 
-1. Put this package somewhere DSH can resolve it, e.g. `<profile>/node_modules/dsh-tool-session-message`.
+1. Put this package at `<profile>/node_modules/dsh-tool-session-message` (`<profile>` is e.g. `~/.dsh/profiles/desktop`).
 2. Add it to the profile's `package.json`:
    ```json
    {
