@@ -1,0 +1,48 @@
+{
+  "name": "dsh-tool-session-message",
+  "version": "0.2.0",
+  "description": "Cross-session messaging tool for DSH: deliver a user message to another session, with the sender's session id in the envelope.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "session",
+    "message",
+    "cross-session",
+    "agent"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/dsh-tool-session-message.git"
+  },
+  "homepage": "https://github.com/OWNER/dsh-tool-session-message",
+  "bugs": {
+    "url": "https://github.com/OWNER/dsh-tool-session-message/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.5"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT"
+}

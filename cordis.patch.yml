@@ -1,0 +1,6 @@
+# dsh-tool-session-message 的 bundle patch：
+# 在进程级插入本插件，让每个 agent preset 都拿到 session_send 工具。
+# name 用相对路径，DSH 会把它锚定到本 patch 文件所在目录（anchorInsertedPluginNames）。
+- insert:
+    - id: tool-session-message
+      name: './lib/index.js'
