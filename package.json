@@ -27,11 +27,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OWNER/dsh-tool-session-message.git"
+    "url": "git+https://github.com/BigBugy/dsh-tool-session-message.git"
   },
-  "homepage": "https://github.com/OWNER/dsh-tool-session-message",
+  "homepage": "https://github.com/BigBugy/dsh-tool-session-message",
   "bugs": {
-    "url": "https://github.com/OWNER/dsh-tool-session-message/issues"
+    "url": "https://github.com/BigBugy/dsh-tool-session-message/issues"
   },
   "dsh": {
     "bundle": {
