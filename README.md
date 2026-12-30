@@ -16,7 +16,10 @@ Cross-session messaging for [DeepSeek Harness](https://github.com/deepseek-ai/de
   reply: session_send(session_id="session-xxxxxxxx-...", message="...")
   ```
   so the receiver knows who sent it and how to answer back.
-- `mode: "followup"` (default, queued as the target's next user turn) or `"steer"` (injected into a running turn).
+- `mode`:
+  - `"interrupt"` (default) — cancel the target's active turn first, then deliver the message as a fresh turn so the target stops thinking and processes it immediately (pending inbox items are kept).
+  - `"steer"` — inject the message at the target's next step boundary without aborting an in-flight model call.
+  - `"followup"` — queue the message as the target's next user turn; it only starts after the target finishes its current turn.
 - Returns the host acknowledgement as structured JSON (`ok`, `from`, `to`, `mode`, `requestId`, `result`).
 
 ## Requirements
@@ -100,7 +103,7 @@ session_send(session_id="<the id in from:>", message="...")
 
 | DSH version | Status |
 |---|---|
-| 0.4.0-rc.2 | tested (v0.2.1) |
+| 0.4.0-rc.2 | tested (v0.2.1, v0.2.2) |
 | 0.2.1-rc.5 | tested |
 | older | unknown — `sessionController` service may not exist |
 

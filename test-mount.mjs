@@ -54,6 +54,7 @@ function check(node, path) {
 
 let captured
 const calls = []
+const cancelCalls = []
 const sections = []
 const ctx = {
   tools: {
@@ -63,6 +64,10 @@ const ctx = {
     },
   },
   sessionController: {
+    async cancel(request) {
+      cancelCalls.push(request)
+      return { accepted: true }
+    },
     async prompt(request, signal) {
       assert.ok(signal instanceof AbortSignal, 'signal must be an AbortSignal')
       ;(signal).throwIfAborted()
@@ -103,12 +108,29 @@ assert.equal(captured.parameters.type, 'object', 'root type must be "object"')
 const out = await captured.execute({ session_id: 'session-abc', message: 'progress?' }, { signal: new AbortController().signal })
 console.log('execute out  :', out)
 console.log('request sent :', JSON.stringify(calls[0]))
+assert.equal(cancelCalls.length, 1, 'default interrupt mode must cancel the target first')
+assert.equal(cancelCalls[0].sessionId, 'session-abc')
+assert.equal(calls[0].mode, 'followup', 'after cancel the prompt is delivered as a followup turn')
+assert.match(out, /"mode": "interrupt"/)
 
-// mode defaults to followup; steer passes through.
+// steer passes through without cancel; followup passes through without cancel.
 await captured.execute({ session_id: 'session-abc', message: 'hello', mode: 'steer' }, {})
 console.log('steer request:', JSON.stringify(calls[1]))
 assert.equal(calls[1].mode, 'steer')
-assert.equal(calls[0].mode, 'followup')
+await captured.execute({ session_id: 'session-abc', message: 'later', mode: 'followup' }, {})
+assert.equal(calls[2].mode, 'followup')
+assert.equal(cancelCalls.length, 1, 'steer/followup must not cancel the target')
+
+// explicit interrupt cancels then prompts as followup.
+await captured.execute({ session_id: 'session-abc', message: 'now', mode: 'interrupt' }, {})
+assert.equal(cancelCalls.length, 2)
+assert.equal(calls[3].mode, 'followup')
+
+// cancel failure must not block delivery.
+ctx.sessionController.cancel = async () => { throw Object.assign(new Error('not attached'), { code: 'session/not-found' }) }
+const out2 = await captured.execute({ session_id: 'session-abc', message: 'still deliver' }, {})
+assert.match(out2, /"ok": false/)
+assert.equal(calls.length, 5, 'prompt must still be delivered when cancel fails')
 
 // The pre-fix shape (flat property map) must be reported as a violation.
 const before = { session_id: { type: 'string' }, message: { type: 'string' } }
