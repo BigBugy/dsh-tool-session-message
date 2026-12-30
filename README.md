@@ -1,8 +1,6 @@
 # dsh-tool-session-message
 
-给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）用的跨会话消息工具：按 session id 把一条 user 消息投递给**另一个会话**——问问另一个窗口在干什么，或者把新信息递给它。
-
-给 DSH 加一个工具 `session_send(session_id, message, mode?)`：把一条 user 消息投递到**另一个会话**（比如另一个窗口），让对方开始一轮或插话。每条消息自动带上发送方 Session ID，便于多窗口互相认证身份并接续任务。
+给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）用的跨会话消息工具：加一个工具 `session_send(session_id, message, mode?)`，把一条 user 消息投递给**另一个会话**（比如另一个窗口）——问问它在干什么，或者把新信息递给它，让对方开始一轮或插话。每条消息自动带上发送方 Session ID，便于多窗口互相认证身份并接续任务。
 
 ---
 
