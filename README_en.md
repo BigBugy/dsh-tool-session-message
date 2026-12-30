@@ -1,6 +1,6 @@
 # dsh-tool-session-message
 
-[中文](./README_zh.md) | English
+[中文](./README.md) | English
 
 Cross-session messaging for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH): send a user message to **another session** by its session id — ask a separate window what it is doing, or hand it new facts.
 
