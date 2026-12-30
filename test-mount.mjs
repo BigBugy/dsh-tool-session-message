@@ -54,6 +54,7 @@ function check(node, path) {
 
 let captured
 const calls = []
+const sections = []
 const ctx = {
   tools: {
     register(def) {
@@ -69,7 +70,15 @@ const ctx = {
       return { accepted: true }
     },
   },
-  systemPrompt: { section() {} },
+  systemPrompt: {
+    section(section) {
+      assert.equal(typeof section.name, 'string', 'guidance section name must be a string')
+      assert.ok(Number.isFinite(section.order), 'guidance section order must be a finite number (required by DSH 0.4.0-rc.2)')
+      assert.ok(typeof section.text === 'string' || typeof section.text === 'function', 'guidance section text must be a string or function')
+      sections.push(section)
+      return () => {}
+    },
+  },
 }
 
 assert.equal(typeof mod.apply, 'function', 'module must export apply()')
@@ -80,6 +89,9 @@ console.log('inject       :', JSON.stringify(mod.inject))
 assert.ok(captured, 'apply() must register exactly one tool via ctx.tools.register')
 console.log('tool         :', captured.name)
 console.log('output.schema:', JSON.stringify(captured.output.schema))
+assert.equal(sections.length, 1, 'apply() must register one system prompt guidance section')
+assert.equal(sections[0].name, 'tool:session-message')
+console.log('guidance     :', JSON.stringify({ name: sections[0].name, order: sections[0].order }))
 
 check(captured.parameters, 'parameters')
 console.log('parameters   :', JSON.stringify(captured.parameters, null, 2))

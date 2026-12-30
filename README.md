@@ -21,7 +21,7 @@ Cross-session messaging for [DeepSeek Harness](https://github.com/deepseek-ai/de
 
 ## Requirements
 
-- DSH `0.2.1-rc.5` or compatible (uses the `sessionController` service).
+- DSH `0.4.0-rc.2` tested; `engines.dsh` accepts `>=0.2.1-rc.5` (uses the `sessionController` service and `ctx.tools.register`).
 - The target session must live in the same DSH host process (multiple windows of one desktop app satisfy this).
 
 ## Install
@@ -88,6 +88,7 @@ session_send(session_id="<the id in from:>", message="...")
 3. **`requestId`**: generate one per call (`crypto.randomUUID()`), otherwise the host rejects the prompt.
 4. **Loading**: signature/import errors surface only in the host process log; the plugin is loaded at DSH startup, so code changes require a restart.
 5. **Bundle metadata**: to appear in the plugin manager UI, a third-party plugin should declare `dsh.bundle.patch` in `package.json` and be listed in the profile's `dependencies` + `dsh.profile.bundles`.
+6. **`systemPrompt.section()` needs a finite `order` on DSH 0.4.0-rc.2+**: the plugin passes `order: 3050`. Omitting it throws `prompt section "..." order must be a finite number`; the surrounding `try/catch` would silently drop the guidance section.
 
 ## Security notes
 
@@ -99,6 +100,7 @@ session_send(session_id="<the id in from:>", message="...")
 
 | DSH version | Status |
 |---|---|
+| 0.4.0-rc.2 | tested (v0.2.1) |
 | 0.2.1-rc.5 | tested |
 | older | unknown — `sessionController` service may not exist |
 
